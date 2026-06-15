@@ -1,6 +1,6 @@
 #!/bin/bash
 
-PROJECT_NAME=rep_zep
+PROJECT_NAME=rep_ble
 
 GIT_VERSION=$(git describe --abbrev=8 --dirty --tags --long)
 

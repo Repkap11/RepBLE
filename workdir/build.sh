@@ -6,4 +6,4 @@ set -x
 
 pwd
 echo
-west build -b xiao_ble rep_zep "$@"
+west build -b xiao_ble rep_ble "$@"

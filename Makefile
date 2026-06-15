@@ -2,7 +2,7 @@
 # so VS Code ctrl-click on paths opens files
 # This works since VS Code sort of treats the project root as "/".
 
-PROJECT_NAME=rep_zep
+PROJECT_NAME=rep_ble
 
 SCRIPT=
 PRISTINE=
