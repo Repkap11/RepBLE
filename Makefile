@@ -41,6 +41,8 @@ docker_run:
 
 	docker run --name ${PROJECT_NAME} -it --rm \
 		--network="host" \
+	    --privileged \
+        -v /dev/bus/usb:/dev/bus/usb \
 		-v ${PWD}/workdir:/workdir \
 		-v ${PWD}/zephyrproject:/zephyrproject \
 		--entrypoint "/bin/bash" \

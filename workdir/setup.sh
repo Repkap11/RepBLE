@@ -4,10 +4,10 @@ set -e
 
 echo SETUP
 
-# echo
-# pwd
-# ls
-# echo
+echo
+pwd
+ls
+echo
 
 cd /zephyrproject
 west init -l west-manifest || true
