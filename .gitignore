@@ -1,0 +1,3 @@
+zephyrproject
+workdir/build
+workdir/*/VERSION

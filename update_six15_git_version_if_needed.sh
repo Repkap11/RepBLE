@@ -1,0 +1,17 @@
+#!/bin/bash
+
+PROJECT_NAME=rep_zep
+
+GIT_VERSION=$(git describe --abbrev=8 --dirty --tags --long)
+
+ALL_VERSIONS=$(sed -s 's#^\([0-9]*\)\.\([0-9]*\).\([0-9]*\)-\([0-9]*\)-\(g[0-9a-f]*\)\(\-*.*\)#\1 \2 \3 \4 \5 \6#' <<< "${GIT_VERSION}")
+
+read -r VERSION_MAJOR VERSION_MINOR VERSION_PATCH VERSION_TWEAK VERSION_SHA VERSION_DIRTY_WITH_DASH <<< "${ALL_VERSIONS}"
+
+FILE_CONTENTS="VERSION_MAJOR = ${VERSION_MAJOR}
+VERSION_MINOR = ${VERSION_MINOR}
+PATCHLEVEL = ${VERSION_PATCH}
+VERSION_TWEAK = ${VERSION_TWEAK}
+EXTRAVERSION = ${VERSION_SHA}${VERSION_DIRTY_WITH_DASH}"
+
+diff -q workdir/${PROJECT_NAME}/VERSION <( cat <<< "${FILE_CONTENTS}") || ( cat <<< "${FILE_CONTENTS}" > workdir/${PROJECT_NAME}/VERSION )
