@@ -9,7 +9,6 @@ echo SETUP
 # ls
 # echo
 
-west init ../zephyrproject || true
-
-cd ../zephyrproject
+cd /zephyrproject
+west init -l west-manifest || true
 west update

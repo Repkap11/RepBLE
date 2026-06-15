@@ -33,22 +33,11 @@ shell: docker_run
 run: docker_run
 attach: docker_run
 
-GITLAB_USER_NAME=gitlab-ci-token
-# CI_JOB_TOKEN set from gitlab-ci build env
 
-ifndef CI_JOB_TOKEN
-  GITLAB_USER_NAME=prepka
-  CI_JOB_TOKEN=$(shell cat /home/prepka/prepka-gitlab-token.txt)
-endif
-
-# ST-LINK_gdbserver seems to bind to localhost, so network=host is easier.
 docker_run:
 	mkdir -p zephyrproject/west-manifest
 
-	cat west.yml | \
-	 sed 's#$$$\{GITLAB_USER_NAME\}#${GITLAB_USER_NAME}#' | \
-	 sed 's#$$$\{CI_JOB_TOKEN\}#${CI_JOB_TOKEN}#' \
-	> zephyrproject/west-manifest/west.yml
+	cat west.yml > zephyrproject/west-manifest/west.yml
 
 	docker run --name ${PROJECT_NAME} -it --rm \
 		--network="host" \
@@ -59,20 +48,20 @@ docker_run:
 
 # 	@echo Rebuilding compile_commands
 
-	@cp workdir/build/${PROJECT_NAME}/compile_commands.json workdir/build/${PROJECT_NAME}/compile_commands_local.json
+	@cp workdir/build/compile_commands.json workdir/build/compile_commands_local.json
 
-	@sed -i 's|\"/workdir|\"${PWD}/workdir|g' workdir/build/${PROJECT_NAME}/compile_commands_local.json
-	@sed -i 's|-I/workdir|-I${PWD}/workdir|g' workdir/build/${PROJECT_NAME}/compile_commands_local.json
-	@sed -i 's|=/workdir|=${PWD}/workdir|g' workdir/build/${PROJECT_NAME}/compile_commands_local.json
-	@sed -i 's| /workdir| ${PWD}/workdir|g' workdir/build/${PROJECT_NAME}/compile_commands_local.json
+	@sed -i 's|\"/workdir|\"${PWD}/workdir|g' workdir/build/compile_commands_local.json
+	@sed -i 's|-I/workdir|-I${PWD}/workdir|g' workdir/build/compile_commands_local.json
+	@sed -i 's|=/workdir|=${PWD}/workdir|g' workdir/build/compile_commands_local.json
+	@sed -i 's| /workdir| ${PWD}/workdir|g' workdir/build/compile_commands_local.json
 
-	@sed -i 's|\"/zephyrproject|\"${PWD}/zephyrproject|g' workdir/build/${PROJECT_NAME}/compile_commands_local.json
-	@sed -i 's|-I/zephyrproject|-I${PWD}/zephyrproject|g' workdir/build/${PROJECT_NAME}/compile_commands_local.json
-	@sed -i 's|=/zephyrproject|=${PWD}/zephyrproject|g' workdir/build/${PROJECT_NAME}/compile_commands_local.json
-	@sed -i 's| /zephyrproject| ${PWD}/zephyrproject|g' workdir/build/${PROJECT_NAME}/compile_commands_local.json
+	@sed -i 's|\"/zephyrproject|\"${PWD}/zephyrproject|g' workdir/build/compile_commands_local.json
+	@sed -i 's|-I/zephyrproject|-I${PWD}/zephyrproject|g' workdir/build/compile_commands_local.json
+	@sed -i 's|=/zephyrproject|=${PWD}/zephyrproject|g' workdir/build/compile_commands_local.json
+	@sed -i 's| /zephyrproject| ${PWD}/zephyrproject|g' workdir/build/compile_commands_local.json
 
-	@sed -i 's|-specs=picolibc.specs||g' workdir/build/${PROJECT_NAME}/compile_commands_local.json
-	@sed -i 's|\"/opt/toolchains/.*arm-zephyr-eabi-gcc|\"arm-none-eabi-gcc|g' workdir/build/${PROJECT_NAME}/compile_commands_local.json
+	@sed -i 's|-specs=picolibc.specs||g' workdir/build/compile_commands_local.json
+	@sed -i 's|\"/opt/toolchains/.*arm-zephyr-eabi-gcc|\"arm-none-eabi-gcc|g' workdir/build/compile_commands_local.json
 
 clean-setup:
 	rm -rf zephyrproject
