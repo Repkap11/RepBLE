@@ -19,7 +19,7 @@ image:
 setup: SCRIPT=setup.sh
 flash: SCRIPT=flash.sh
 build pristine: SCRIPT=build.sh
-shell: SCRIPT=
+shell: SCRIPT=shell.sh
 run: SCRIPT=run.sh
 attach: SCRIPT=attach.sh
 
@@ -45,6 +45,7 @@ docker_run:
         -v /dev/bus/usb:/dev/bus/usb \
 		-v ${PWD}/workdir:/workdir \
 		-v ${PWD}/zephyrproject:/zephyrproject \
+		-v /run/media/:/run/media/ \
 		--entrypoint "/bin/bash" \
 		${PROJECT_NAME}:latest ${SCRIPT} ${PRISTINE}
 
