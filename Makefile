@@ -72,4 +72,9 @@ clean-setup:
 clean:
 	rm -rf workdir/build
 
+format-all:
+	find workdir/${PROJECT_NAME} \( -iname '*.h' -o -iname '*.c' \)\
+	| xargs clang-format -i
+
+
 .PHONY: default image setup flash build pristine shell run attach clean-setup clean

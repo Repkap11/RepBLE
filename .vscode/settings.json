@@ -1,0 +1,6 @@
+{
+  "C_Cpp.files.exclude": {
+    "${workspaceFolder}/zephyrproject/zephyr/tests/": true,
+    "${workspaceFolder}/zephyrproject/zephyr/samples/": true
+  }
+}
